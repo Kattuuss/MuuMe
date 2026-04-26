@@ -1,0 +1,4 @@
+# application properties
+spring.application.name=<APP_NAME>
+
+# database properties
