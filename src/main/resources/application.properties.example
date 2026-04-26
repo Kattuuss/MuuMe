@@ -2,3 +2,11 @@
 spring.application.name=<APP_NAME>
 
 # database properties
+spring.datasource.url<URL>
+spring.datasource.username<USERNAME>
+spring.datasource.password<USER_PASSWORD>
+
+# hibernate properties
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+defer-datasource-initialization=true
