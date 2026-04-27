@@ -4,14 +4,13 @@ import com.kattus.MuuMe.model.Contact;
 import com.kattus.MuuMe.repository.ContactRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
 
 @Service
 public class ContactService {
 
-    private ContactRepository contactRepository;
+    private final ContactRepository contactRepository;
 
     @Autowired
     public ContactService (ContactRepository contactRepository) {
@@ -26,15 +25,16 @@ public class ContactService {
         return contactRepository.findById(id).orElse(new Contact());
     }
 
-    public void addContact(Contact contact) {
-        contactRepository.save(contact);
+    public Contact addContact(Contact contact) {
+        return contactRepository.save(contact);
     }
 
-    public void updateContact(Contact contact) {
-        contactRepository.save(contact);
+    public Contact updateContact(Contact contact) {
+        return contactRepository.save(contact);
     }
 
     public void deleteContact(int id) {
         contactRepository.deleteById(id);
     }
+
 }
