@@ -22,12 +22,12 @@ public class ChatController {
         this.chatService = chatService;
     }
 
-    @RequestMapping("/chats")
+    @GetMapping("/chats")
     public ResponseEntity<List<Chat>> getAllChats() {
         return new ResponseEntity<>(chatService.getAllChats(), HttpStatus.OK);
     }
 
-    @RequestMapping("/chats/{id}")
+    @GetMapping("/chats/{id}")
     public ResponseEntity<Chat> getChatById(@PathVariable int id) {
         return new ResponseEntity<>(chatService.getChatById(id), HttpStatus.OK);
     }

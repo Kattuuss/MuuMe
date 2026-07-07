@@ -21,12 +21,12 @@ public class ContactController {
         this.contactService = contactService;
     }
 
-    @RequestMapping("/contacts")
+    @GetMapping("/contacts")
     public ResponseEntity<List<Contact>> getAllContacts() {
         return new ResponseEntity<>(contactService.getAllContacts(), HttpStatus.OK);
     }
 
-    @RequestMapping("/contacts/{id}")
+    @GetMapping("/contacts/{id}")
     public ResponseEntity<Contact> getContactById(@PathVariable int id) {
         Contact contact = contactService.getContactById(id);
         if (contact != null) {
@@ -49,6 +49,7 @@ public class ContactController {
 
     @PutMapping("/contacts/{id}")
     public ResponseEntity<String> updateContact(@PathVariable int id, @RequestBody Contact contact) {
+        contact.setId(id);
         Contact updatedContact = contactService.updateContact(contact);
 
         if (updatedContact != null) {

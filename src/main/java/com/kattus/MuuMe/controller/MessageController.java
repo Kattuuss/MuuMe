@@ -19,12 +19,12 @@ public class MessageController {
         this.messageService = messageService;
     }
 
-    @RequestMapping("/messages")
+    @GetMapping("/messages")
     public ResponseEntity<List<Message>> getAllMessages() {
         return new ResponseEntity<>(messageService.getAllMessages(), HttpStatus.OK);
     }
 
-    @RequestMapping("/messages/{id}")
+    @GetMapping("/messages/{id}")
     public ResponseEntity<Message> getMessageById(@PathVariable int id) {
         return new ResponseEntity<>(messageService.getMessageById(id), HttpStatus.OK);
     }
@@ -42,6 +42,7 @@ public class MessageController {
 
     @PutMapping("/messages/{id}")
     public ResponseEntity<String> editMessage(@PathVariable int id, @RequestBody Message message) {
+        message.setId(id);
         Message updatedMessage = messageService.editMessage(message);
 
         if(updatedMessage != null) {
