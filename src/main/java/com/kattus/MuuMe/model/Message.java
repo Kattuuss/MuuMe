@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Data
 @AllArgsConstructor
@@ -34,11 +35,11 @@ public class Message {
     private String content;
 
     @Column(name = "time_sent")
-    private Timestamp timeSent;
+    private LocalDateTime timeSent = LocalDateTime.now();
 
     @Column(name = "is_sent")
-    private boolean beenSent;
+    private boolean beenSent = true;
 
     @Column(name = "is_seen")
-    private boolean beenSeen;
+    private boolean beenSeen = false;
 }
