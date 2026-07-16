@@ -25,7 +25,7 @@ public class MessageService {
     }
 
     public Message getMessageById(int id) {
-        return messageRepository.findById(id).orElseThrow(() -> new RuntimeException("Message not found"));
+        return messageRepository.findById(id).orElseThrow(() -> new RuntimeException("Message with ID: " + id + " not found"));
     }
 
     public Message sendMessage(Message message) {
@@ -38,7 +38,7 @@ public class MessageService {
 
     public Message editMessage(Message message) {
         Message existingMessage = messageRepository.findById(message.getId())
-                .orElseThrow(() -> new RuntimeException("Message not found"));
+                .orElseThrow(() -> new RuntimeException("Message with ID: " + message.getId() + " not found"));
 
         existingMessage.setContent(message.getContent());
 

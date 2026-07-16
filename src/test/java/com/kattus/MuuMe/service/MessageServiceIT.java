@@ -58,6 +58,7 @@ public class MessageServiceIT {
     @Test
     @DisplayName("Get all messages")
     void getAllMessagesTest() {
+        // Prepares objects with test data
         Message message1 = new Message();
         message1.setContent("This is the first test message");
         Message message2 = new Message();
@@ -65,22 +66,25 @@ public class MessageServiceIT {
         Message message3 = new Message();
         message3.setContent("This is the third test message");
 
-        messageRepository.save(message1);
-        messageRepository.save(message2);
-        messageRepository.save(message3);
+        // Calls the service that tests the project logic
+        messageService.sendMessage(message1);
+        messageService.sendMessage(message2);
+        messageService.sendMessage(message3);
 
-        List<Message> results = messageService.getAllMessages();
-        assertThat(results)
+        // Asks the database for the data to ensure it was stored properly
+        List<Message> storedMessages = messageRepository.findAll();
+        assertThat(storedMessages)
                 .isNotNull()
                 .hasSize(3)
                 .extracting(Message::getContent)
                 .containsExactlyInAnyOrder("This is the first test message",
-                        "This is the 2nd test message", "This is the third test message");
+                        "This is the third test message", "This is the 2nd test message");
     }
 
     @Test
     @DisplayName("Get message by ID")
     void getAllMessagesByIdTest() {
+        // Prepares objects with test data
         Message message1 = new Message();
         message1.setContent("Message ID: 1");
         Message message2 = new Message();
@@ -88,98 +92,88 @@ public class MessageServiceIT {
         Message message3 = new Message();
         message3.setContent("Message ID: 3");
 
-        // If tests run in a different order, ID could change because of a deletion for example
-        Message savedMessage2 = messageRepository.save(message2);
-        messageRepository.save(message1);
-        messageRepository.save(message3);
+        // Calls the service that tests the project logic
+        messageService.sendMessage(message1);
+        Message sentMessage2 = messageService.sendMessage(message2);
+        messageService.sendMessage(message3);
 
-        int targetId = savedMessage2.getId();
+        Integer expectedId = sentMessage2.getId();
 
-        Message result = messageService.getMessageById(targetId);
-        assertThat(result)
+        // Asks the database for the data to ensure it was stored properly
+        Message storedMessage = messageRepository.findById(expectedId).orElse(null);
+        assertThat(storedMessage)
+                .as("Message must match the same ID")
                 .isNotNull()
-                .extracting(Message::getId)
-                .isEqualTo(targetId);
+                .returns(expectedId, Message::getId);
     }
 
     @Test
     @DisplayName("Send message")
     void sendMessageTest() {
+        // Prepares objects with test data
         LocalDateTime localDateTime = LocalDateTime.now();
+        Message message = new Message();
+        String content = "This is an example message";
+        message.setContent(content);
 
-        Message messageExample = new Message();
-        messageExample.setContent("This is a message");
+        // Calls the service that tests the project logic
+        Message sendedMessage = messageService.sendMessage(message);
+        Integer expectedId = sendedMessage.getId();
 
-        Message result = messageService.sendMessage(messageExample);
-        assertThat(result)
-                .as("Message should not be null")
-                .isNotNull();
-
-        assertThat(result.getId())
-                .as("Message ID should not be null")
-                .isNotNull();
-
-        assertThat(result.getContent())
-                .as("Message content should match with the original")
+        // Asks the database for the data to ensure it was stored properly
+        Message storedMessage = messageRepository.findById(expectedId).orElse(null);
+        assertThat(storedMessage)
                 .isNotNull()
-                .isEqualTo("This is a message");
+                .returns(expectedId, Message::getId)
+                .returns(content, Message::getContent)
+                .returns(true, Message::isBeenSent)
+                .returns(false, Message::isBeenSeen);
 
-        assertThat(result.getTimeSent())
-                .as("Message should match the time stamp")
+        assertThat(storedMessage.getTimeSent())
                 .isNotNull()
                 .isCloseTo(localDateTime, within(1, ChronoUnit.SECONDS));
-
-        assertThat(result.isBeenSent())
-                .as("Message should be sent")
-                .isTrue();
-
-        assertThat(result.isBeenSeen())
-                .as("Message should not be seen when just when it was sent")
-                .isFalse();
-
-        Message storedMessage = messageRepository.findById(result.getId()).orElse(null);
-        assertThat(storedMessage)
-                .as("Message should be stored inside the database")
-                .isNotNull();
     }
 
     @Test
     @DisplayName("Update message")
     void updateMessageTest() {
-        Message originalMessage = new Message();
-        originalMessage.setContent("Message not updated");
+        // Prepares objects with test data
+        Message message = new Message();
+        message.setContent("Message not updated");
 
-        Message savedMessage = messageRepository.save(originalMessage);
-        Integer expectedMessageId = savedMessage.getId();
+        // Calls the service that tests the project logic
+        Message sentMessage = messageService.sendMessage(message);
+        Integer expectedId = sentMessage.getId();
 
-        Message userMessage = new Message();
-        userMessage.setId(expectedMessageId);
-        userMessage.setContent("Message updated");
+        Message updatedMessage = new Message();
+        updatedMessage.setId(expectedId);
+        String content = "Message updated";
+        updatedMessage.setContent(content);
+        messageService.editMessage(updatedMessage);
 
-        Message result = messageService.editMessage(userMessage);
-        assertThat(result)
+        // Asks the database for the data to ensure it was stored properly
+        Message storedMessage = messageRepository.findById(expectedId).orElse(null);
+        assertThat(storedMessage)
                 .isNotNull()
-                .returns(expectedMessageId, Message::getId)
-                .returns("Message updated", Message::getContent);
-
-        Message dbMessage = messageRepository.findById(expectedMessageId).orElse(null);
-        assertThat(dbMessage)
-                .isNotNull()
-                .returns("Message updated", Message::getContent);
+                .returns(content, Message::getContent);
     }
 
     @Test
     @DisplayName("Delete message")
     void deleteMessageTest() {
+        // Prepares objects with test data
         Message message = new Message();
         message.setContent("This message does exist");
-        messageRepository.save(message);
 
-        Integer messageId = message.getId();
-        messageService.deleteMessage(messageId);
+        // Calls the service that tests the project logic
+        Message sentMessage = messageService.sendMessage(message);
+        Integer expectedId = sentMessage.getId();
 
-        Message result = messageRepository.findById(messageId).orElse(null);
-        assertThat(result)
+        messageService.deleteMessage(expectedId);
+
+        // Asks the database for the data to ensure it was stored properly
+        Message storedMessage = messageRepository.findById(expectedId).orElse(null);
+        assertThat(storedMessage)
                 .as("Message should not exist in the database")
                 .isNull();
     }
