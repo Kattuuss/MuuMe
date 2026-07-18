@@ -2,6 +2,7 @@ package com.kattus.MuuMe.service;
 
 import com.kattus.MuuMe.model.Message;
 import com.kattus.MuuMe.repository.MessageRepository;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -108,6 +109,7 @@ public class MessageServiceIT {
     }
 
     @Test
+    @Transactional
     @DisplayName("Send message")
     void sendMessageTest() {
         // Prepares objects with test data
@@ -135,6 +137,7 @@ public class MessageServiceIT {
     }
 
     @Test
+    @Transactional
     @DisplayName("Update message")
     void updateMessageTest() {
         // Prepares objects with test data
@@ -159,6 +162,7 @@ public class MessageServiceIT {
     }
 
     @Test
+    @Transactional
     @DisplayName("Delete message")
     void deleteMessageTest() {
         // Prepares objects with test data

@@ -2,6 +2,7 @@ package com.kattus.MuuMe.service;
 
 import com.kattus.MuuMe.model.Contact;
 import com.kattus.MuuMe.repository.ContactRepository;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -105,6 +106,7 @@ public class ContactServiceIT {
     }
 
     @Test
+    @Transactional
     @DisplayName("Add contact")
     void addContactTest() {
         // Prepares objects with test data
@@ -124,6 +126,7 @@ public class ContactServiceIT {
     }
 
     @Test
+    @Transactional
     @DisplayName("Update contact")
     void updateContactTest() {
         // Prepares objects with test data
@@ -147,6 +150,7 @@ public class ContactServiceIT {
     }
 
     @Test
+    @Transactional
     @DisplayName("Delete contact")
     void deleteContactTest() {
         // Prepares objects with test data
