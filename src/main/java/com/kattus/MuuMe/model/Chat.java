@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -21,7 +22,7 @@ public class Chat {
     private Integer id;
 
     @Column(name = "creation_time")
-    private Timestamp creationTime;
+    private LocalDateTime creationTime = LocalDateTime.now();
 
     /* ===== FOREIGN KEYS ===== */
 

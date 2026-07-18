@@ -36,7 +36,7 @@ public class MessageController {
         if (sentMessage != null) {
             return new ResponseEntity<>("Message sent successfully", HttpStatus.OK);
         } else {
-            return new ResponseEntity<>("Message failed to send", HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>("Message could not be sent", HttpStatus.BAD_REQUEST);
         }
     }
 

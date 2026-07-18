@@ -44,6 +44,18 @@ public class ChatController {
 
     }
 
+    @PutMapping("/chats/{id}")
+    public ResponseEntity<String> updateChat(@PathVariable int id, @RequestBody Chat chat) {
+        chat.setId(id);
+        Chat updatedChat = chatService.updateChat(chat);
+
+        if (updatedChat != null) {
+            return new ResponseEntity<>("Chat updated", HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>("Failed to update", HttpStatus.BAD_REQUEST);
+        }
+    }
+
     @DeleteMapping("/chats/{id}")
     public ResponseEntity<String> deleteChat(@PathVariable int id) {
         Chat chat = chatService.getChatById(id);
