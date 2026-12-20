@@ -2,6 +2,8 @@ package com.kattus.MuuMe.controller;
 
 import com.kattus.MuuMe.model.Message;
 import com.kattus.MuuMe.service.MessageService;
+import org.springframework.data.jpa.repository.NativeQuery;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
